@@ -546,5 +546,28 @@ document.getElementById("copyBtn").addEventListener("click", function(){
 
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
+<!-- Consentimento cookies LGPD/GDPR: analytics só após aceite. Sem GA incondicional. -->
+<script>
+(function(){var K='cookie_consent_v1',pt=(document.documentElement.lang||'pt').toLowerCase().indexOf('pt')===0;
+var T=pt?{t:'Cookies e privacidade',d:'Usamos cookies essenciais para o site funcionar. Cookies de análise só com seu aceite.',a:'Aceitar',r:'Recusar',c:'Configurar',s:'Salvar preferências',e:'Essenciais (sempre ativos)',n:'Análise (analytics)',p:'Política de privacidade',pd:'Coletamos apenas os dados que você envia ao pedir contato/agendamento (nome, telefone e mensagem), usados só para responder você. Não vendemos seus dados. Você pode pedir acesso, correção ou exclusão dos seus dados pelo canal de contato deste site. Cookies essenciais mantêm o site funcionando; análise só é ativada com seu consentimento, revogável a qualquer momento no botão Cookies.'}
+:{t:'Cookies & privacy',d:'We use essential cookies to run this site. Analytics cookies only with your consent.',a:'Accept',r:'Decline',c:'Configure',s:'Save preferences',e:'Essential (always on)',n:'Analytics',p:'Privacy policy',pd:'We only collect data you send when contacting/booking (name, phone and message), used solely to reply to you. We do not sell your data. You may request access, correction or deletion via this site contact channel. Essential cookies keep the site working; analytics only runs with your consent, revocable anytime via the Cookies button.'};
+function loadGA(){if(!window.__GA_ID||window.__gaLoaded)return;window.__gaLoaded=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+window.__GA_ID;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',window.__GA_ID);}
+function save(v){try{localStorage.setItem(K,JSON.stringify({essential:true,analytics:!!v,at:new Date().toISOString()}))}catch(e){} if(v)loadGA(); hide();}
+function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild}
+var box=el('<div role="dialog" aria-label="'+T.t+'" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:560px;margin:auto;background:#111;color:#fff;border-radius:16px;padding:16px;font:14px/1.45 system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.35)"><strong>'+T.t+'</strong><p style="margin:8px 0">'+T.d+' <a href="#" data-p style="color:#9cf">'+T.p+'</a></p><div data-cfg style="display:none;margin:8px 0"><label style="display:block"><input type="checkbox" checked disabled> '+T.e+'</label><label style="display:block"><input type="checkbox" data-an> '+T.n+'</label></div><p data-pol style="display:none;margin:8px 0;max-height:160px;overflow:auto">'+T.pd+'</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-a style="flex:1;padding:10px;border:0;border-radius:10px;background:#fff;color:#111;font-weight:700;cursor:pointer">'+T.a+'</button><button data-r style="flex:1;padding:10px;border:1px solid #666;border-radius:10px;background:transparent;color:#fff;cursor:pointer">'+T.r+'</button><button data-c style="flex:1;padding:10px;border:1px solid #666;border-radius:10px;background:transparent;color:#fff;cursor:pointer">'+T.c+'</button><button data-s style="display:none;flex:1;padding:10px;border:0;border-radius:10px;background:#fff;color:#111;font-weight:700;cursor:pointer">'+T.s+'</button></div></div>');
+var btn=el('<button style="position:fixed;left:12px;bottom:12px;z-index:99998;padding:8px 12px;border:0;border-radius:999px;background:#111;color:#fff;font:12px system-ui;cursor:pointer">Cookies</button>');
+function hide(){box.style.display='none';btn.style.display='block'}
+function show(){box.style.display='block';btn.style.display='none'}
+box.querySelector('[data-a]').onclick=function(){save(true)};
+box.querySelector('[data-r]').onclick=function(){save(false)};
+box.querySelector('[data-c]').onclick=function(){box.querySelector('[data-cfg]').style.display='block';box.querySelector('[data-s]').style.display='block'};
+box.querySelector('[data-s]').onclick=function(){save(box.querySelector('[data-an]').checked)};
+box.querySelector('[data-p]').onclick=function(e){e.preventDefault();var p=box.querySelector('[data-pol]');p.style.display=p.style.display==='none'?'block':'none'};
+btn.onclick=show;
+document.body.appendChild(box);document.body.appendChild(btn);
+var prev=null;try{prev=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(prev){hide();if(prev.analytics)loadGA()}else show();
+})();
+</script>
 </body>
 </html>
